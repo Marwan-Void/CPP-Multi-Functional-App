@@ -7,3 +7,4 @@ boostDesk/
 *.out
 *.o
 *.obj
+*.json
