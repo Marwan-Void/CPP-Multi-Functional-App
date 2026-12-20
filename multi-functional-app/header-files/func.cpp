@@ -84,8 +84,8 @@ vector<string> loadData(const string& filename, const string& key){
     return items;
 }
 
-float msgInput(string msg){
-    float inp;
+double msgInput(string msg){
+    double inp;
     cout << "enter the " << msg << ": ";
     cin >> inp;
     return inp;
@@ -161,4 +161,4 @@ void printAllNums(vector<int> nums, string separator, bool br){
 }
 void welcome(string appName){cout << "\nwelcome to our " << appName << " app...\n";}
 void printResult(string result){cout << "the result: \"" << result << "\"\n";}
-void printResult(int result){cout << "the result: \"" << result << "\"\n";}
+void printResult(double result){cout << "the result: \"" << result << "\"\n";}

@@ -15,7 +15,7 @@ std::string parseInt(std::string txt);
 std::vector<std::string> splitString(std::string txt, bool includeComma = false);
 std::vector<std::string> loadData(const std::string& filename, const std::string& key);
 
-float msgInput(std::string msg);
+double msgInput(std::string msg);
 int maxElementArray(std::vector<int> nums);
 
 bool checkAgain();
@@ -28,7 +28,7 @@ void divideCalc(int num1, int num2, std::string op);
 void printAllNums(std::vector<int> nums, std::string separator = "", bool br = false);
 void welcome(std::string appName = "");
 void printResult(std::string result = "");
-void printResult(int result);
+void printResult(double result);
 
 // * maths functions
 void calculator();

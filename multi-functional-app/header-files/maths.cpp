@@ -233,16 +233,41 @@ void parseIntApp(){
 void tempConvert(){
     welcome("temperature converter");
     while(true){
-        string from = allLower(msgInputStr("convert from (c/k)"));
-        int degree = msgInput("degree");
+        string from = allLower(msgInputStr("convert from (c/k/f)")), 
+            into = allLower(msgInputStr("convert to (c/k/f)"));
+        double degree = msgInput("degree");
 
-        if(from == "c") degree += 273;
-        else if(from == "k") degree -= 273;
-        else {
-            cout << "invalid type\n";
+        if(from == into){
+            cerr << "enter different temp\n\n";
             continue;
+        } else {
+            if(from == "c"){
+                if(into == "k") degree += 273;
+                else if(into == "f") degree = 32 + (degree * ((float)9 / (float)5));
+                else {
+                    cerr << "invalid input\n\n";
+                    continue;
+                }
+            } else if(from == "k"){
+                if(into == "c") degree -= 273;
+                else if(into == "f") degree = 32 + (degree * ((float)9 / (float)5)) - 273;
+                else {
+                    cerr << "invalid input\n\n";
+                    continue;
+                }
+            } else if(from == "f"){
+                if(into == "c") degree = (degree - 32) * ((float)5 / (float)9);
+                else if(into == "k") degree = (degree - 32) * ((float)5 / (float)9) + 273;
+                else {
+                    cerr << "invalid input\n\n";
+                    continue;
+                }
+            } else {
+                cerr << "invalid input\n\n";
+                continue;
+            }
         }
-        cout << "the result: \"" << degree << (from == "c" ? "K" : "C") << "\"\n";
+        cout << "the result: " << degree << allUpper(into) << "\n";
 
         bool status = checkAgain();
         if(status){
